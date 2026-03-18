@@ -1,0 +1,4190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="httpspagead2.googlesyndication.compageadjsadsbygoogle.jsclient=ca-pub-6624117258283686
+     crossorigin=anonymousscript"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIGAI STUDIO - Global Digital Solutions by Eng. Opakrwoth Anold Drate</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="BIGAI STUDIO - Worldwide business platform developed by Eng. Opakrwoth Anold Drate and students from Makerere University">
+    <meta name="keywords" content="business website, media upload, online learning, e-commerce, digital solutions">
+    <meta name="author" content="Eng. Opakrwoth Anold Drate">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Payment SDKs -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://www.paypal.com/sdk/js?client-id=test&currency=USD"></script>
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #a463f5;
+            --accent: #00cec9;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --gradient: linear-gradient(135deg, #6c5ce7, #a463f5);
+            --gradient-2: linear-gradient(135deg, #667eea, #764ba2);
+            --gradient-3: linear-gradient(135deg, #ff6b6b, #feca57);
+            --gradient-4: linear-gradient(135deg, #48dbfb, #ff9ff3);
+            --gold-gradient: linear-gradient(135deg, #FFD700, #FFA500);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated background overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 5s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .ex-loader {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        .ex-loader::before,
+        .ex-loader::after {
+            content: 'E';
+            position: absolute;
+            font-size: 100px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 50px rgba(255,255,255,0.8);
+            animation: letterPulse 1.5s ease infinite;
+        }
+
+        .ex-loader::after {
+            content: 'X';
+            left: 60px;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes letterPulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.2); filter: brightness(1.3); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ===== AI CHATBOT ===== */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 2px solid rgba(255,215,0,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .ai-chatbot.open {
+            transform: translateX(0);
+        }
+
+        .chatbot-header {
+            background: var(--gold-gradient);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .chatbot-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .chatbot-header i {
+            font-size: 1.3rem;
+        }
+
+        .chatbot-header button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .chatbot-header button:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--gold-gradient);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .chatbot-input {
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,215,0,0.3);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 25px;
+            color: white;
+            outline: none;
+        }
+
+        .chatbot-input input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .chatbot-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            z-index: 999;
+            transition: var(--transition);
+            animation: bounce 2s ease infinite;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-toggle i {
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+            margin-left: 15px;
+        }
+
+        .language-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,215,0,0.5);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .language-btn:hover {
+            background: rgba(255,215,0,0.2);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 10px;
+            border: 1px solid rgba(255,215,0,0.3);
+            margin-top: 5px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .language-selector:hover .language-dropdown {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .language-option {
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-option:hover {
+            background: rgba(255,215,0,0.2);
+        }
+
+        .language-option i {
+            width: 20px;
+            color: #FFD700;
+        }
+
+        /* ===== HTTPS BADGE ===== */
+        .https-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 184, 148, 0.9);
+            backdrop-filter: blur(5px);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 998;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideInRight 0.5s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .https-badge i {
+            font-size: 1.2rem;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Bold EX Logo Design */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .ex-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 20px;
+            transform: rotate(5deg);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3),
+                        0 0 0 2px rgba(255,255,255,0.5),
+                        0 0 0 4px rgba(255,215,0,0.3);
+            animation: logoFloat 3s ease infinite;
+        }
+
+        .ex-logo::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(255,165,0,0.3));
+            border-radius: 25px;
+            z-index: -1;
+            filter: blur(10px);
+            animation: glowPulse 2s ease infinite;
+        }
+
+        .ex-letter {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2),
+                         4px 4px 0 rgba(0,0,0,0.1);
+            line-height: 1;
+            transform: rotate(-5deg);
+        }
+
+        .ex-letter.e {
+            margin-right: -8px;
+            transform: rotate(-5deg) scaleX(0.8);
+        }
+
+        .ex-letter.x {
+            transform: rotate(-5deg) scaleX(0.9);
+        }
+
+        .ex-logo-alt {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #6c5ce7, #a463f5);
+            border-radius: 50% 20px 50% 20px;
+            transform: rotate(-5deg);
+            box-shadow: 0 10px 30px rgba(108,92,231,0.3),
+                        0 0 0 2px rgba(255,255,255,0.5);
+            animation: logoSpin 4s ease infinite;
+        }
+
+        .ex-logo-alt .ex-letter {
+            color: white;
+            font-size: 46px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .ex-logo-alt .ex-letter.e {
+            transform: rotate(5deg) scaleX(0.8);
+        }
+
+        .ex-logo-alt .ex-letter.x {
+            transform: rotate(5deg) scaleX(0.9);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: rotate(5deg) translateY(0); }
+            50% { transform: rotate(5deg) translateY(-10px); }
+        }
+
+        @keyframes logoSpin {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(0deg) scale(1.1); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.5; filter: blur(10px); }
+            50% { opacity: 1; filter: blur(15px); }
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: var(--transition);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login,
+        .btn-signup {
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-signup {
+            background: var(--gold-gradient);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-login:hover,
+        .btn-signup:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* User Menu */
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-name {
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem 0;
+            min-width: 200px;
+            display: none;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .user-menu:hover .user-dropdown {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.5rem;
+            color: white !important;
+        }
+
+        .user-dropdown a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .user-dropdown i {
+            width: 20px;
+            color: white;
+        }
+
+        /* Menu Icon (Mobile) */
+        .menu-icon {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-icon span {
+            width: 30px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-ex-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-ex {
+            font-size: 120px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 20px 40px rgba(0,0,0,0.3),
+                         0 0 0 5px rgba(255,215,0,0.3),
+                         0 0 0 10px rgba(255,215,0,0.1);
+            animation: heroExGlow 2s ease infinite;
+            line-height: 1;
+        }
+
+        .hero-ex.e {
+            transform: rotate(-5deg) scaleX(0.8);
+            animation-delay: 0.1s;
+        }
+
+        .hero-ex.x {
+            transform: rotate(5deg) scaleX(0.9);
+            animation-delay: 0.2s;
+        }
+
+        @keyframes heroExGlow {
+            0%, 100% { 
+                text-shadow: 0 20px 40px rgba(0,0,0,0.3),
+                           0 0 0 5px rgba(255,215,0,0.3),
+                           0 0 0 10px rgba(255,215,0,0.1);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 20px 60px rgba(0,0,0,0.5),
+                           0 0 0 10px rgba(255,215,0,0.5),
+                           0 0 0 20px rgba(255,215,0,0.2);
+                transform: scale(1.1);
+            }
+        }
+
+        .glow-text {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 20px rgba(255,255,255,0.5),
+                            0 0 40px rgba(255,255,255,0.3),
+                            0 0 60px rgba(255,215,0,0.5);
+            }
+            to { 
+                text-shadow: 0 0 40px rgba(255,255,255,0.8),
+                            0 0 80px rgba(255,255,255,0.5),
+                            0 0 120px rgba(255,215,0,0.8);
+            }
+        }
+
+        .developer-info {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+        }
+
+        .hero-wave svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 -10px 20px rgba(0,0,0,0.2));
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #6c5ce7, #a463f5);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .section-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Glass morphism effect for cards */
+        .service-card,
+        .pricing-card,
+        .course-card,
+        .earning-card,
+        .news-creator,
+        .upload-box,
+        .payment-option {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ===== MEDIA UPLOAD SECTION ===== */
+        .media-section {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .upload-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .upload-box {
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .upload-box:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: rgba(255,215,0,0.5);
+        }
+
+        .upload-box i {
+            font-size: 4rem;
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+        }
+
+        .upload-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-box p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+
+        .media-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .preview-item img,
+        .preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-item:hover .preview-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .preview-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 1.5rem 1rem 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .preview-actions button {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-delete {
+            background: rgba(214, 48, 49, 0.9);
+            color: white;
+        }
+
+        .btn-share {
+            background: var(--gold-gradient);
+            color: white;
+        }
+
+        .btn-delete:hover,
+        .btn-share:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            background: rgba(0,0,0,0.3);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: rgba(255,215,0,0.5);
+        }
+
+        .service-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .service-icon i {
+            font-size: 3.5rem;
+            color: white;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-card p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .service-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.2rem;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255,215,0,0.2);
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .service-link:hover {
+            background: rgba(255,215,0,0.3);
+            gap: 1.2rem;
+        }
+
+        .btn-booking {
+            padding: 0.8rem 2rem;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .btn-booking:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .pricing-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: rgba(255,215,0,0.5);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid #FFD700;
+            box-shadow: 0 20px 50px rgba(255,215,0,0.3);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold-gradient);
+            color: var(--dark);
+            padding: 0.5rem 2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transform: rotate(5deg);
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .pricing-features i.fa-check {
+            color: var(--success);
+        }
+
+        .pricing-features i.fa-times {
+            color: var(--danger);
+        }
+
+        .btn-pricing {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-pricing:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ===== LEARNING PLATFORM WITH USER UPLOADS ===== */
+        .learning {
+            background: rgba(0,0,0,0.3);
+        }
+
+        .learning-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .learning-tab {
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .learning-tab.active {
+            background: var(--gold-gradient);
+            border-color: transparent;
+        }
+
+        .learning-tab:hover {
+            transform: translateY(-3px);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .course-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .course-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: #FFD700;
+        }
+
+        .course-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .course-image img,
+        .course-image video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-image img,
+        .course-card:hover .course-image video {
+            transform: scale(1.2);
+        }
+
+        .course-level {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gold-gradient);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 2rem;
+        }
+
+        .course-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-content p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .course-meta i {
+            margin-right: 0.5rem;
+            color: #FFD700;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.5rem;
+        }
+
+        .course-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .btn-enroll {
+            padding: 0.8rem 2rem;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .btn-enroll:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Video Upload Section */
+        .video-upload-section {
+            margin-top: 4rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .video-upload-section h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .video-upload-section p {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .video-upload-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-upload-box {
+            padding: 3rem;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border: 2px dashed rgba(255,215,0,0.5);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .video-upload-box:hover {
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .video-upload-box i {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .video-upload-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-upload-box p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .user-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .user-video-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .user-video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .user-video-thumbnail {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .user-video-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-video-info {
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .user-video-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-video-info p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-video-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #FFD700;
+        }
+
+        .user-video-meta i {
+            margin-right: 0.3rem;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 2.5rem;
+            color: white;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: rgba(255,255,255,0.8);
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .close-modal:hover {
+            color: #FFD700;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-logo .ex-logo {
+            width: 60px;
+            height: 60px;
+        }
+
+        .modal-logo .ex-letter {
+            font-size: 40px;
+        }
+
+        .modal-header h2 {
+            font-size: 2rem;
+        }
+
+        /* Auth Tabs */
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .tab-btn.active {
+            background: var(--gold-gradient);
+            color: white;
+        }
+
+        /* Auth Forms */
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1.2rem 1.2rem 1.2rem 4rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .forgot-password {
+            color: #FFD700;
+            text-decoration: none;
+        }
+
+        .terms-check {
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .terms-check a {
+            color: #FFD700;
+            text-decoration: underline;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .auth-switch a {
+            color: #FFD700;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* ===== PAYMENT MODAL ===== */
+        .payment-modal {
+            max-width: 700px;
+        }
+
+        .payment-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .payment-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .payment-category h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .payment-option {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid rgba(255,255,255,0.2);
+            text-align: center;
+            color: white;
+        }
+
+        .payment-option:hover,
+        .payment-option.selected {
+            border-color: #FFD700;
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .payment-option i {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .payment-option i.fab,
+        .payment-option i.fas {
+            display: inline-block;
+            margin: 0 0.3rem;
+        }
+
+        .payment-option span {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .payment-option small {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 0.5rem;
+        }
+
+        .payment-details {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .payment-details h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ===== NEWS SECTION ===== */
+        .news-section {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .news-creator {
+            padding: 3rem;
+            border-radius: 30px;
+            margin-bottom: 4rem;
+            color: white;
+        }
+
+        .news-creator h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .news-input,
+        .news-textarea {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .news-input::placeholder,
+        .news-textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .news-textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .news-input:focus,
+        .news-textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .news-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .file-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .file-label:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: #FFD700;
+        }
+
+        .btn-publish {
+            padding: 1rem 2.5rem;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .btn-publish:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .news-feed {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .news-feed h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .news-item {
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .news-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: #FFD700;
+        }
+
+        .news-item h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .news-item p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .news-item img {
+            max-width: 100%;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 2rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+        }
+
+        .news-meta i {
+            margin-right: 0.5rem;
+            color: #FFD700;
+        }
+
+        /* ===== EARNINGS SECTION ===== */
+        .earnings-section {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,165,0,0.1));
+            backdrop-filter: blur(10px);
+        }
+
+        .earnings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .earning-card {
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .earning-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: #FFD700;
+        }
+
+        .earning-card i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+        }
+
+        .earning-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .earning-card p {
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .earning-stats {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 4rem 0 0;
+            border-top: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo .ex-logo {
+            width: 50px;
+            height: 50px;
+        }
+
+        .footer-logo .ex-letter {
+            font-size: 32px;
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            font-size: 1.3rem;
+            color: #FFD700;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            border-radius: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+            padding-left: 8px;
+        }
+
+        .footer-section i {
+            margin-right: 0.8rem;
+            color: #FFD700;
+        }
+
+        .payment-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-badges i {
+            color: rgba(255,255,255,0.8);
+            transition: var(--transition);
+        }
+
+        .payment-badges i:hover {
+            color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        .payment-note {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,215,0,0.2);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== NOTIFICATION SYSTEM ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1.2rem 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 9999;
+            border-left: 4px solid;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left-color: var(--success);
+        }
+
+        .notification.success i {
+            color: var(--success);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+
+        .notification.error i {
+            color: var(--danger);
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+
+        .notification.warning i {
+            color: var(--warning);
+        }
+
+        .notification.info {
+            border-left-color: #FFD700;
+        }
+
+        .notification.info i {
+            color: #FFD700;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .glow-text {
+                font-size: 3rem;
+            }
+            
+            .hero-ex {
+                font-size: 80px;
+            }
+            
+            .developer-info {
+                font-size: 1.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: rgba(0,0,0,0.3);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                padding: 3rem 2rem;
+                transition: var(--transition);
+                z-index: 1000;
+                border-left: 1px solid rgba(255,215,0,0.3);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .menu-icon.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .menu-icon.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-icon.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .glow-text {
+                font-size: 2.2rem;
+            }
+            
+            .hero-ex {
+                font-size: 60px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .news-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .file-label {
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-chatbot {
+                width: 300px;
+                height: 400px;
+                bottom: 80px;
+                right: 10px;
+            }
+            
+            .language-selector {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .glow-text {
+                font-size: 1.8rem;
+            }
+            
+            .hero-ex {
+                font-size: 50px;
+            }
+
+            .developer-info {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .ai-chatbot {
+                width: 280px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Floating decorative shapes */
+        .floating-shape {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.2));
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: -1;
+            animation: floatShape 20s infinite;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, 100px) scale(1.2); }
+            66% { transform: translate(-50px, 200px) scale(0.8); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating decorative shapes -->
+    <div class="floating-shape" style="top: 10%; left: 5%;"></div>
+    <div class="floating-shape" style="bottom: 20%; right: 10%; width: 400px; height: 400px; background: rgba(255,215,0,0.1);"></div>
+    <div class="floating-shape" style="top: 50%; left: 50%; width: 350px; height: 350px; background: rgba(255,165,0,0.15);"></div>
+    
+    <!-- Particles container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="ex-loader"></div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot" id="aiChatbot">
+        <div class="chatbot-header">
+            <h3>
+                <i class="fas fa-robot"></i>
+                <span id="aiName">EX Assistant AI</span>
+            </h3>
+            <button onclick="toggleChatbot()">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message ai">
+                Hello! I'm your AI assistant. How can I help you today?
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message..." onkeypress="handleChatbotKeyPress(event)">
+            <button onclick="sendChatbotMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- HTTPS Security Badge -->
+    <div class="https-badge">
+        <i class="fas fa-lock"></i>
+        <span>256-bit SSL Encrypted</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="ex-logo">
+                    <span class="ex-letter e">E</span>
+                    <span class="ex-letter x">X</span>
+                </div>
+                <span class="logo-text">BIGAI <span>STUDIO</span></span>
+            </div>
+            
+            <div class="menu-icon" id="menuIcon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#learning">Learning</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#earnings">Earn</a></li>
+                <li class="language-selector">
+                    <div class="language-btn">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLanguage">English</span>
+                    </div>
+                    <div class="language-dropdown" id="languageDropdown">
+                        <div class="language-option" onclick="changeLanguage('en')">
+                            <i class="fas fa-flag-usa"></i> English
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('es')">
+                            <i class="fas fa-flag"></i> Español
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('fr')">
+                            <i class="fas fa-flag"></i> Français
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('de')">
+                            <i class="fas fa-flag"></i> Deutsch
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('it')">
+                            <i class="fas fa-flag"></i> Italiano
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('pt')">
+                            <i class="fas fa-flag"></i> Português
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('ru')">
+                            <i class="fas fa-flag"></i> Русский
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('ar')">
+                            <i class="fas fa-flag"></i> العربية
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('zh')">
+                            <i class="fas fa-flag"></i> 中文
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('ja')">
+                            <i class="fas fa-flag"></i> 日本語
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('ko')">
+                            <i class="fas fa-flag"></i> 한국어
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('sw')">
+                            <i class="fas fa-flag"></i> Kiswahili
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('lg')">
+                            <i class="fas fa-flag"></i> Luganda
+                        </div>
+                    </div>
+                </li>
+                <li class="auth-buttons">
+                    <button class="btn-login" onclick="openModal('login')">Login</button>
+                    <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+                </li>
+                <li class="user-menu" style="display: none;">
+                    <span class="user-name"></span>
+                    <div class="user-dropdown">
+                        <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-ex-logo">
+                <span class="hero-ex e">E</span>
+                <span class="hero-ex x">X</span>
+            </div>
+            <h1 class="glow-text">BIGAI STUDIO</h1>
+            <div class="developer-info">
+                <strong>Eng. Opakrwoth Anold Drate</strong> 
+                <strong>Student at Makerere University</strong>
+            </div>
+            <p class="hero-subtitle">Experience Excellence • Innovation • Growth</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">Get Started <i class="fas fa-arrow-right"></i></a>
+                <a href="#media" class="btn-secondary">Explore Platform</a>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 320">
+                <path fill="rgba(255,255,255,0.1)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <div class="ex-logo">
+                        <span class="ex-letter e">E</span>
+                        <span class="ex-letter x">X</span>
+                    </div>
+                </div>
+                <h2>Welcome to BIGAI STUDIO</h2>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('signup')">Create Account</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <form id="loginFormElement" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('signup')">Sign Up</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form">
+                <form id="signupFormElement" onsubmit="handleSignup(event)">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required id="signupPassword">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Confirm Password" required id="signupConfirmPassword">
+                    </div>
+                    <div class="terms-check">
+                        <input type="checkbox" required> I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Create Account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Upload Section -->
+    <section id="media" class="media-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Share Your Media</h2>
+                <p>Upload photos and videos to share with the world</p>
+            </div>
+            
+            <div class="upload-container">
+                <div class="upload-box" onclick="document.getElementById('photoInput').click()">
+                    <i class="fas fa-camera-retro"></i>
+                    <h3>Upload Photos</h3>
+                    <p>JPG, PNG, GIF up to 10MB</p>
+                    <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
+                </div>
+                
+                <div class="upload-box" onclick="document.getElementById('videoInput').click()">
+                    <i class="fas fa-video"></i>
+                    <h3>Upload Videos</h3>
+                    <p>MP4, WebM up to 50MB</p>
+                    <input type="file" id="videoInput" accept="video/*" multiple style="display:none" onchange="handleVideoUpload(event)">
+                </div>
+            </div>
+            
+            <div id="mediaPreview" class="media-preview"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Services</h2>
+                <p>Comprehensive digital solutions for your success</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <h3>Global Business</h3>
+                    <p>Worldwide digital presence with multi-language support and international payment processing</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Affiliate Marketing</h3>
+                    <p>Promote products and earn commissions up to 30% per sale. Multiple payout options worldwide</p>
+                    <a href="#" cla
+                    ss="service-link">Join Affiliates <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Smart Booking</h3>
+                    <p>Automated scheduling, reminders, and calendar integration for appointments and events</p>
+                    <button class="btn-booking" onclick="openBooking()">Book Now</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Online Learning</h3>
+                    <p>Access premium courses, live sessions, and earn certificates from industry experts</p>
+                    <a href="#learning" class="service-link">Explore Courses <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Private Communities</h3>
+                    <p>Create or join exclusive groups for networking, collaboration, and knowledge sharing</p>
+                    <a href="#" class="service-link">Join Community <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>News Platform</h3>
+                    <p>Create, publish, and monetize your own news content with our integrated platform</p>
+                    <a href="#news" class="service-link">Start Publishing <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Flexible Pricing Plans</h2>
+                <p>Choose the perfect plan for your needs</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Starter</h3>
+                        <div class="price">$9.99<span>/year</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 10GB Storage</li>
+                        <li><i class="fas fa-check"></i> Basic Analytics</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                        <li><i class="fas fa-check"></i> 5 Courses Access</li>
+                        <li><i class="fas fa-times"></i> Premium Content</li>
+                        <li><i class="fas fa-times"></i> Commission Program</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="initiatePayment('starter')">Get Started</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Professional</h3>
+                        <div class="price">$29.99<span>/year</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 100GB Storage</li>
+                        <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                        <li><i class="fas fa-check"></i> Priority Support 24/7</li>
+                        <li><i class="fas fa-check"></i> Unlimited Courses</li>
+                        <li><i class="fas fa-check"></i> Premium Content Access</li>
+                        <li><i class="fas fa-check"></i> 15% Commission Rate</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="initiatePayment('professional')">Get Started</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">$99.99<span>/year</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited Storage</li>
+                        <li><i class="fas fa-check"></i> Custom Analytics</li>
+                        <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                        <li><i class="fas fa-check"></i> Custom Course Creation</li>
+                        <li><i class="fas fa-check"></i> API Access</li>
+                        <li><i class="fas fa-check"></i> 30% Commission Rate</li>
+                    </ul>
+                    <button class="btn-pricing" onclick="initiatePayment('enterprise')">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-modal">
+            <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+            
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">Complete Your Payment</h2>
+            <p class="payment-subtitle">Choose your preferred payment method</p>
+            
+            <div class="payment-methods">
+                <div class="payment-grid">
+                    <!-- Card Payments -->
+                    <div class="payment-category">
+                        <h4>Credit / Debit Cards</h4>
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPaymentMethod('stripe')">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                                <span>Stripe</span>
+                                <small>All major cards</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Wallets -->
+                    <div class="payment-category">
+                        <h4>Digital Wallets</h4>
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPaymentMethod('paypal')">
+                                <i class="fab fa-paypal"></i>
+                                <span>PayPal</span>
+                                <small>International</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- African Payments -->
+                    <div class="payment-category">
+                        <h4>African Payments</h4>
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPaymentMethod('flutterwave')">
+                                <i class="fas fa-bolt"></i>
+                                <span>Flutterwave</span>
+                                <small>Cards, Bank Transfer</small>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('paystack')">
+                                <i class="fas fa-stack-overflow"></i>
+                                <span>Paystack</span>
+                                <small>Nigeria, Ghana</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Money -->
+                    <div class="payment-category">
+                        <h4>Mobile Money</h4>
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPaymentMethod('mtn')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>MTN MoMo</span>
+                                <small>Uganda, Rwanda, CI</small>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('airtel')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Airtel Money</span>
+                                <small>Uganda, Kenya</small>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('m-pesa')">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>M-Pesa</span>
+                                <small>Kenya, Tanzania</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Details Form -->
+                <div id="paymentDetails" class="payment-details" style="display: none;">
+                    <h4>Enter Payment Details</h4>
+                    <form id="paymentForm" onsubmit="processPayment(event)">
+                        <div id="dynamicPaymentFields"></div>
+                        <button type="submit" class="btn-pay" id="payButton">
+                            <i class="fas fa-lock"></i> Complete Payment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Platform with User Video Uploads -->
+    <section id="learning" class="learning">
+        <div class="container">
+            <div class="section-header">
+                <h2>Online Learning Platform</h2>
+                <p>Learn from experts and share your knowledge</p>
+            </div>
+            
+            <div class="learning-tabs">
+                <button class="learning-tab active" onclick="switchLearningTab('courses')">Premium Courses</button>
+                <button class="learning-tab" onclick="switchLearningTab('community')">Community Videos</button>
+                <button class="learning-tab" onclick="switchLearningTab('my-uploads')">My Uploads</button>
+            </div>
+            
+            <!-- Premium Courses Tab -->
+            <div id="coursesTab" class="learning-tab-content active">
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500" alt="Web Development">
+                            <div class="course-level">Beginner</div>
+                        </div>
+                        <div class="course-content">
+                            <h3>Full Stack Web Development</h3>
+                            <p>Learn MERN stack, Python, and modern web technologies</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 24 hours</span>
+                                <span><i class="fas fa-users"></i> 1.2k students</span>
+                            </div>
+                            <div class="course-footer">
+                                <span class="course-price">$49.99</span>
+                                <button class="btn-enroll" onclick="enrollCourse('web-dev', 49.99)">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=500" alt="Digital Marketing">
+                            <div class="course-level">Intermediate</div>
+                        </div>
+                        <div class="course-content">
+                            <h3>Digital Marketing Mastery</h3>
+                            <p>SEO, Social Media, Google Ads, and Conversion Optimization</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 18 hours</span>
+                                <span><i class="fas fa-users"></i> 3.5k students</span>
+                            </div>
+                            <div class="course-footer">
+                                <span class="course-price">$39.99</span>
+                                <button class="btn-enroll" onclick="enrollCourse('digital-marketing', 39.99)">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=500" alt="AI & ML">
+                            <div class="course-level">Advanced</div>
+                        </div>
+                        <div class="course-content">
+                            <h3>AI & Machine Learning</h3>
+                            <p>Deep learning, neural networks, and practical AI applications</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 32 hours</span>
+                                <span><i class="fas fa-users"></i> 890 students</span>
+                            </div>
+                            <div class="course-footer">
+                                <span class="course-price">$79.99</span>
+                                <button class="btn-enroll" onclick="enrollCourse('ai-ml', 79.99)">Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Community Videos Tab -->
+            <div id="communityTab" class="learning-tab-content" style="display: none;">
+                <div class="video-upload-section">
+                    <h3>Share Your Knowledge</h3>
+                    <p>Upload your educational videos and help others learn</p>
+                    
+                    <div class="video-upload-container">
+                        <div class="video-upload-box" onclick="document.getElementById('communityVideoInput').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Upload Video</h4>
+                            <p>MP4, WebM up to 100MB</p>
+                            <input type="file" id="communityVideoInput" accept="video/*" style="display:none" onchange="handleCommunityVideoUpload(event)">
+                        </div>
+                        
+                        <div class="video-upload-box" onclick="document.getElementById('communityVideoUrl').click()">
+                            <i class="fas fa-link"></i>
+                            <h4>Add YouTube Link</h4>
+                            <p>Share any YouTube video</p>
+                            <input type="text" id="communityVideoUrl" placeholder="Enter YouTube URL" style="display:none" onchange="handleCommunityVideoUrl(this.value)">
+                        </div>
+                    </div>
+                    
+                    <div id="communityVideos" class="user-videos-grid">
+                        <!-- Community videos will be displayed here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Uploads Tab -->
+            <div id="myUploadsTab" class="learning-tab-content" style="display: none;">
+                <div class="video-upload-section">
+                    <h3>My Video Library</h3>
+                    <p>Manage your uploaded videos</p>
+                    
+                    <div id="userVideos" class="user-videos-grid">
+                        <!-- User's uploaded videos will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Create & Share News</h2>
+                <p>Publish your stories and reach a global audience</p>
+            </div>
+            
+            <div class="news-creator">
+                <h3>Create New Post</h3>
+                <input type="text" id="newsTitle" placeholder="Enter news title" class="news-input">
+                <textarea id="newsContent" placeholder="Write your news content here..." class="news-textarea"></textarea>
+                <div class="news-actions">
+                    <div class="file-upload">
+                        <label for="newsImage" class="file-label">
+                            <i class="fas fa-image"></i> Add Image
+                        </label>
+                        <input type="file" id="newsImage" accept="image/*" style="display:none">
+                    </div>
+                    <button class="btn-publish" onclick="publishNews()">
+                        <i class="fas fa-paper-plane"></i> Publish News
+                    </button>
+                </div>
+            </div>
+            
+            <div id="newsFeed" class="news-feed">
+                <h3>Latest News</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earnings Section -->
+    <section id="earnings" class="earnings-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Multiple Income Streams</h2>
+                <p>Start earning with BIGAI STUDIO today</p>
+            </div>
+            
+            <div class="earnings-grid">
+                <div class="earning-card">
+                    <i class="fas fa-ad"></i>
+                    <h3>Ad Revenue</h3>
+                    <p>Earn money when visitors click on ads displayed on your content</p>
+                    <div class="earning-stats">Up to $0.50 per click</div>
+                </div>
+                
+                <div class="earning-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Affiliate Program</h3>
+                    <p>Promote products and earn commissions on every successful sale</p>
+                    <div class="earning-stats">Up to 30% commission</div>
+                </div>
+                
+                <div class="earning-card">
+                    <i class="fas fa-crown"></i>
+                    <h3>Premium Content</h3>
+                    <p>Sell your courses, ebooks, and exclusive content to your audience</p>
+                    <div class="earning-stats">Keep 85% of sales</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="ex-logo">
+                        <span class="ex-letter e">E</span>
+                        <span class="ex-letter x">X</span>
+                    </div>
+                    <span>BIGAI STUDIO</span>
+                </div>
+                <p>Developed by <strong>Eng. Opakrwoth Anold Drate</strong></p>
+                <p>Students from <strong>Makerere University</strong></p>
+                <p class="copyright">&copy; 2026 BIGAI STUDIO. All rights reserved.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-phone"></i> 0745 413098</p>
+                <p><i class="fas fa-phone"></i> 0766 337253</p>
+                <p><i class="fas fa-phone"></i> 0793 486824</p>
+                <p><i class="fas fa-envelope"></i> bigaistudio3gmail.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Accepted Payments</h4>
+                <div class="payment-badges">
+                    <i class="fab fa-cc-visa" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fab fa-cc-amex" title="American Express"></i>
+                    <i class="fab fa-paypal" title="PayPal"></i>
+                    <i class="fas fa-mobile-alt" title="Mobile Money"></i>
+                </div>
+                <p class="payment-note">Secured by Stripe, PayPal, Flutterwave & Paystack</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let currentUser = null;
+        let mediaItems = [];
+        let newsItems = [];
+        let communityVideos = [];
+        let userVideos = [];
+        let currentPaymentMethod = null;
+        let currentAmount = 0;
+        let currentPlan = null;
+        let currentCourse = null;
+        let chatbotOpen = false;
+        let currentLanguage = 'en';
+
+        // Language translations
+        const translations = {
+            en: {
+                welcome: "Welcome to BIGAI STUDIO",
+                login: "Login",
+                signup: "Sign Up",
+                services: "Services",
+                pricing: "Pricing",
+                learning: "Learning",
+                news: "News",
+                earn: "Earn", 
+                // Add more translations as needed
+            },
+            es: {
+                welcome: "Bienvenido a BIGAI STUDIO",
+                login: "Iniciar sesión",
+                signup: "Registrarse",
+                services: "Servicios",
+                pricing: "Precios",
+                learning: "Aprendizaje",
+                news: "Noticias",
+                earn: "Ganar",
+            },
+            fr: {
+                welcome: "Bienvenue à BIGAI STUDIO",
+                login: "Se connecter",
+                signup: "S'inscrire",
+                services: "Services",
+                pricing: "Tarifs",
+                learning: "Apprentissage",
+                news: "Actualités",
+                earn: "Gagner",
+            },
+            // Add more languages as needed
+        };
+
+        // Configuration
+        const CONFIG = {
+            plans: {
+                starter: { price: 9.99, name: 'Starter Plan' },
+                professional: { price: 29.99, name: 'Professional Plan' },
+                enterprise: { price: 99.99, name: 'Enterprise Plan' }
+            },
+            courses: {
+                'web-dev': { name: 'Full Stack Web Development', price: 49.99 },
+                'digital-marketing': { name: 'Digital Marketing Mastery', price: 39.99 },
+                'ai-ml': { name: 'AI & Machine Learning', price: 79.99 }
+            }
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticles();
+            initPreloader();
+            initNavigation();
+            checkUserSession();
+            loadSavedData();
+            initSmoothScroll();
+            loadCommunityVideos();
+            loadUserVideos();
+        });
+
+        // Generate particles
+        function initParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 10 + 5;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Preloader
+        function initPreloader() {
+            window.addEventListener('load', function() {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('preloader').style.display = 'none';
+                }, 500);
+            });
+        }
+
+        // Navigation
+        function initNavigation() {
+            const menuIcon = document.getElementById('menuIcon');
+            const navMenu = document.getElementById('navMenu');
+            const navbar = document.getElementById('navbar');
+            
+            menuIcon.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!navMenu.contains(e.target) && !menuIcon.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    menuIcon.classList.remove('active');
+                }
+            });
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Smooth Scroll
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ==================== LANGUAGE TRANSLATION ====================
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            document.getElementById('currentLanguage').textContent = getLanguageName(lang);
+            translatePage();
+            
+            // Update chatbot language
+            updateChatbotLanguage(lang);
+            
+            showNotification(`Language changed to ${getLanguageName(lang)}`, 'success');
+        }
+
+        function getLanguageName(code) {
+            const languages = {
+                en: 'English',
+                es: 'Español',
+                fr: 'Français',
+                de: 'Deutsch',
+                it: 'Italiano',
+                pt: 'Português',
+                ru: 'Русский',
+                ar: 'العربية',
+                zh: '中文',
+                ja: '日本語',
+                ko: '한국어',
+                sw: 'Kiswahili',
+                lg: 'Luganda'
+            };
+            return languages[code] || 'English';
+        }
+
+        function translatePage() {
+            // This would translate all text elements
+            // For demo, we'll just show a notification
+            console.log(`Translating page to ${currentLanguage}`);
+        }
+
+        // ==================== AI CHATBOT ====================
+        function toggleChatbot() {
+            const chatbot = document.getElementById('aiChatbot');
+            const toggleBtn = document.querySelector('.chatbot-toggle');
+            
+            chatbotOpen = !chatbotOpen;
+            
+            if (chatbotOpen) {
+                chatbot.classList.add('open');
+                toggleBtn.style.display = 'none';
+            } else {
+                chatbot.classList.remove('open');
+                toggleBtn.style.display = 'flex';
+            }
+        }
+
+        function handleChatbotKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addChatbotMessage(message, 'user');
+                input.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const response = generateAIResponse(message);
+                    addChatbotMessage(response, 'ai');
+                }, 1000);
+            }
+        }
+
+        function addChatbotMessage(text, sender) {
+            const messages = document.getElementById('chatbotMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                ${text}
+                <div class="message-time">${time}</div>
+            `;
+            
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            // Simple AI response logic
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return "Hello! How can I assist you today?";
+            } else if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+                return "Our pricing plans start at $9.99/month. You can check the Pricing section for more details!";
+            } else if (lowerMessage.includes('course') || lowerMessage.includes('learn')) {
+                return "We offer various courses in Web Development, Digital Marketing, and AI. Check out our Learning section!";
+            } else if (lowerMessage.includes('payment') || lowerMessage.includes('pay')) {
+                return "We accept multiple payment methods including cards, PayPal, and mobile money. Go to Pricing to subscribe!";
+            } else if (lowerMessage.includes('help') || lowerMessage.includes('support')) {
+                return "I'm here to help! You can ask me about pricing, courses, payments, or any other questions about our platform.";
+            } else if (lowerMessage.includes('upload') || lowerMessage.includes('video')) {
+                return "You can upload videos in the Media section or share educational videos in our Learning Community!";
+            } else if (lowerMessage.includes('earn') || lowerMessage.includes('money')) {
+                return "You can earn through our Affiliate Program, ad revenue, or by selling premium content. Check the Earn section!";
+            } else {
+                return "Thank you for your message. Our team will get back to you soon. Meanwhile, feel free to explore our platform!";
+            }
+        }
+
+        function updateChatbotLanguage(lang) {
+            const aiName = document.getElementById('aiName');
+            const greetings = {
+                en: 'EX Assistant AI',
+                es: 'Asistente AI EX',
+                fr: 'Assistant IA EX',
+                de: 'EX KI-Assistent',
+                it: 'Assistente AI EX',
+                pt: 'Assistente IA EX',
+                ru: 'EX помощник AI',
+                ar: 'مساعد EX AI',
+                zh: 'EX人工智能助手',
+                ja: 'EXアシスタントAI',
+                ko: 'EX 어시스턴트 AI',
+                sw: 'Msaidizi wa EX AI',
+                lg: 'Omuyambi wa EX AI'
+            };
+            aiName.textContent = greetings[lang] || 'EX Assistant AI';
+        }
+
+        // ==================== USER AUTHENTICATION ====================
+        function checkUserSession() {
+            const savedUser = localStorage.getItem('bigai_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForUser();
+            }
+        }
+
+        function updateUIForUser() {
+            if (currentUser) {
+                document.querySelector('.auth-buttons').style.display = 'none';
+                const userMenu = document.querySelector('.user-menu');
+                userMenu.style.display = 'block';
+                userMenu.querySelector('.user-name').textContent = currentUser.name;
+            }
+        }
+
+        function openModal(type) {
+            document.getElementById('authModal').classList.add('active');
+            switchTab(type);
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = event.target[0].value;
+            const password = event.target[1].value;
+            
+            const users = JSON.parse(localStorage.getItem('bigai_users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = { email: user.email, name: user.name };
+                localStorage.setItem('bigai_user', JSON.stringify(currentUser));
+                
+                showNotification('Login successful! Welcome back.', 'success');
+                closeModal();
+                updateUIForUser();
+            } else {
+                showNotification('Invalid email or password!', 'error');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const name = event.target[0].value;
+            const email = event.target[1].value;
+            const password = event.target[2].value;
+            const confirmPassword = event.target[3].value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('bigai_users')) || [];
+            
+            if (users.some(u => u.email === email)) {
+                showNotification('Email already registered!', 'error');
+                return;
+            }
+            
+            users.push({ name, email, password, joined: new Date().toISOString() });
+            localStorage.setItem('bigai_users', JSON.stringify(users));
+            
+            showNotification('Account created successfully! Please login.', 'success');
+            switchTab('login');
+            event.target.reset();
+        }
+
+        function logout() {
+            localStorage.removeItem('bigai_user');
+            currentUser = null;
+            document.querySelector('.auth-buttons').style.display = 'flex';
+            document.querySelector('.user-menu').style.display = 'none';
+            showNotification('Logged out successfully', 'info');
+        }
+
+        // ==================== MEDIA UPLOAD ====================
+        function handlePhotoUpload(event) {
+            const files = event.target.files;
+            
+            for (let file of files) {
+                if (file.size > 10 * 1024 * 1024) {
+                    showNotification('File too large! Max 10MB', 'error');
+                    continue;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const mediaItem = {
+                        id: Date.now() + Math.random(),
+                        type: 'photo',
+                        data: e.target.result,
+                        name: file.name,
+                        user: currentUser?.email || 'guest',
+                        date: new Date().toISOString()
+                    };
+                    
+                    mediaItems.push(mediaItem);
+                    addMediaPreview(mediaItem);
+                    saveMedia();
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            showNotification(`${files.length} photo(s) uploaded successfully!`, 'success');
+        }
+
+        function handleVideoUpload(event) {
+            const files = event.target.files;
+            
+            for (let file of files) {
+                if (file.size > 50 * 1024 * 1024) {
+                    showNotification('File too large! Max 50MB', 'error');
+                    continue;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const mediaItem = {
+                        id: Date.now() + Math.random(),
+                        type: 'video',
+                        data: e.target.result,
+                        name: file.name,
+                        user: currentUser?.email || 'guest',
+                        date: new Date().toISOString()
+                    };
+                    
+                    mediaItems.push(mediaItem);
+                    addMediaPreview(mediaItem);
+                    saveMedia();
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            showNotification(`${files.length} video(s) uploaded successfully!`, 'success');
+        }
+
+        function addMediaPreview(item) {
+            const preview = document.getElementById('mediaPreview');
+            const div = document.createElement('div');
+            div.className = 'preview-item';
+            div.dataset.id = item.id;
+            
+            if (item.type === 'photo') {
+                div.innerHTML = `
+                    <img src="${item.data}" alt="${item.name}">
+                    <div class="preview-actions">
+                        <button class="btn-share" onclick="shareMedia('${item.id}')"><i class="fas fa-share"></i></button>
+                        <button class="btn-delete" onclick="deleteMedia('${item.id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            } else {
+                div.innerHTML = `
+                    <video src="${item.data}" controls></video>
+                    <div class="preview-actions">
+                        <button class="btn-share" onclick="shareMedia('${item.id}')"><i class="fas fa-share"></i></button>
+                        <button class="btn-delete" onclick="deleteMedia('${item.id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            }
+            
+            preview.appendChild(div);
+        }
+
+        function deleteMedia(id) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                mediaItems = mediaItems.filter(item => item.id != id);
+                document.querySelector(`[data-id="${id}"]`).remove();
+                saveMedia();
+                showNotification('Media deleted successfully', 'info');
+            }
+        }
+
+        function shareMedia(id) {
+            const item = mediaItems.find(i => i.id == id);
+            if (item) {
+                showNotification(`Sharing: ${item.name}`, 'info');
+            }
+        }
+
+        function saveMedia() {
+            localStorage.setItem('bigai_media', JSON.stringify(mediaItems));
+        }
+
+        // ==================== COMMUNITY VIDEO UPLOADS ====================
+        function switchLearningTab(tab) {
+            const tabs = document.querySelectorAll('.learning-tab');
+            const contents = document.querySelectorAll('.learning-tab-content');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.style.display = 'none');
+            
+            if (tab === 'courses') {
+                tabs[0].classList.add('active');
+                document.getElementById('coursesTab').style.display = 'block';
+            } else if (tab === 'community') {
+                tabs[1].classList.add('active');
+                document.getElementById('communityTab').style.display = 'block';
+                loadCommunityVideos();
+            } else if (tab === 'my-uploads') {
+                tabs[2].classList.add('active');
+                document.getElementById('myUploadsTab').style.display = 'block';
+                loadUserVideos();
+            }
+        }
+
+        function handleCommunityVideoUpload(event) {
+            if (!currentUser) {
+                showNotification('Please login to upload videos', 'warning');
+                openModal('login');
+                return;
+            }
+            
+            const file = event.target.files[0];
+            
+            if (file.size > 100 * 1024 * 1024) {
+                showNotification('File too large! Max 100MB', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const videoData = {
+                    id: Date.now(),
+                    title: prompt('Enter video title:') || 'Untitled',
+                    description: prompt('Enter video description:') || '',
+                    data: e.target.result,
+                    user: currentUser.email,
+                    userName: currentUser.name,
+                    date: new Date().toISOString(),
+                    likes: 0,
+                    views: 0
+                };
+                
+                communityVideos.unshift(videoData);
+                saveCommunityVideos();
+                displayCommunityVideo(videoData);
+                
+                showNotification('Video uploaded successfully!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleCommunityVideoUrl(url) {
+            if (!currentUser) {
+                showNotification('Please login to share videos', 'warning');
+                openModal('login');
+                return;
+            }
+            
+            // Extract YouTube video ID
+            const videoId = extractYouTubeId(url);
+            
+            if (videoId) {
+                const videoData = {
+                    id: Date.now(),
+                    title: prompt('Enter video title:') || 'YouTube Video',
+                    description: prompt('Enter video description:') || '',
+                    youtubeId: videoId,
+                    type: 'youtube',
+                    user: currentUser.email,
+                    userName: currentUser.name,
+                    date: new Date().toISOString(),
+                    likes: 0,
+                    views: 0
+                };
+                
+                communityVideos.unshift(videoData);
+                saveCommunityVideos();
+                displayCommunityVideo(videoData);
+                
+                showNotification('Video shared successfully!', 'success');
+            } else {
+                showNotification('Invalid YouTube URL', 'error');
+            }
+        }
+
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function displayCommunityVideo(video) {
+            const container = document.getElementById('communityVideos');
+            
+            const videoCard = document.createElement('div');
+            videoCard.className = 'user-video-card';
+            videoCard.dataset.id = video.id;
+            
+            let videoHtml = '';
+            if (video.youtubeId) {
+                videoHtml = `<img src="https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg" alt="${video.title}">`;
+            } else {
+                videoHtml = `<video src="${video.data}" controls></video>`;
+            }
+            
+            videoCard.innerHTML = `
+                <div class="user-video-thumbnail">
+                    ${videoHtml}
+                </div>
+                <div class="user-video-info">
+                    <h4>${video.title}</h4>
+                    <p>${video.description}</p>
+                    <div class="user-video-meta">
+                        <span><i class="fas fa-user"></i> ${video.userName}</span>
+                        <span><i class="fas fa-heart"></i> ${video.likes}</span>
+                        <span><i class="fas fa-eye"></i> ${video.views}</span>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(videoCard);
+        }
+
+        function saveCommunityVideos() {
+            localStorage.setItem('bigai_community_videos', JSON.stringify(communityVideos));
+        }
+
+        function loadCommunityVideos() {
+            const saved = localStorage.getItem('bigai_community_videos');
+            if (saved) {
+                communityVideos = JSON.parse(saved);
+                const container = document.getElementById('communityVideos');
+                container.innerHTML = '';
+                communityVideos.forEach(video => displayCommunityVideo(video));
+            }
+        }
+
+        function loadUserVideos() {
+            if (!currentUser) {
+                document.getElementById('userVideos').innerHTML = '<p style="color: white; text-align: center;">Please login to see your uploaded videos</p>';
+                return;
+            }
+            
+            const userVideosList = communityVideos.filter(v => v.user === currentUser.email);
+            const container = document.getElementById('userVideos');
+            container.innerHTML = '';
+            
+            if (userVideosList.length === 0) {
+                container.innerHTML = '<p style="color: white; text-align: center;">You haven\'t uploaded any videos yet</p>';
+            } else {
+                userVideosList.forEach(video => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'user-video-card';
+                    
+                    let videoHtml = '';
+                    if (video.youtubeId) {
+                        videoHtml = `<img src="https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg" alt="${video.title}">`;
+                    } else {
+                        videoHtml = `<video src="${video.data}" controls></video>`;
+                    }
+                    
+                    videoCard.innerHTML = `
+                        <div class="user-video-thumbnail">
+                            ${videoHtml}
+                        </div>
+                        <div class="user-video-info">
+                            <h4>${video.title}</h4>
+                            <p>${video.description}</p>
+                            <div class="user-video-meta">
+                                <span><i class="fas fa-heart"></i> ${video.likes}</span>
+                                <span><i class="fas fa-eye"></i> ${video.views}</span>
+                                <button onclick="deleteUserVideo('${video.id}')" style="background: none; border: none; color: #ff6b6b; cursor: pointer;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(videoCard);
+                });
+            }
+        }
+
+        function deleteUserVideo(videoId) {
+            if (confirm('Are you sure you want to delete this video?')) {
+                communityVideos = communityVideos.filter(v => v.id != videoId);
+                saveCommunityVideos();
+                loadUserVideos();
+                loadCommunityVideos();
+                showNotification('Video deleted successfully', 'info');
+            }
+        }
+
+        // ==================== BOOKING ====================
+        function openBooking() {
+            if (!currentUser) {
+                showNotification('Please login to book services', 'warning');
+                openModal('login');
+                return;
+            }
+            
+            const name = prompt('Enter your full name:');
+            const email = prompt('Enter your email:');
+            const date = prompt('Enter preferred date (YYYY-MM-DD):');
+            const time = prompt('Enter preferred time:');
+            const service = prompt('What service would you like to book?');
+            
+            if (name && email && date && time && service) {
+                const booking = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    date,
+                    time,
+                    service,
+                    user: currentUser.email,
+                    status: 'pending'
+                };
+                
+                const bookings = JSON.parse(localStorage.getItem('bigai_bookings')) || [];
+                bookings.push(booking);
+                localStorage.setItem('bigai_bookings', JSON.stringify(bookings));
+                
+                showNotification(`Booking confirmed for ${date} at ${time}!`, 'success');
+            }
+        }
+
+        // ==================== PAYMENT ====================
+        function initiatePayment(plan) {
+            if (!checkAuth()) return;
+            
+            currentPlan = plan;
+            currentAmount = CONFIG.plans[plan].price;
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function initiateCoursePayment(courseId, amount) {
+            if (!checkAuth()) return;
+            
+            currentCourse = courseId;
+            currentAmount = amount;
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function checkAuth() {
+            if (!currentUser) {
+                showNotification('Please login to continue', 'warning');
+                openModal('login');
+                return false;
+            }
+            return true;
+        }
+
+        function selectPaymentMethod(method) {
+            currentPaymentMethod = method;
+            
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            
+            const paymentDetails = document.getElementById('paymentDetails');
+            paymentDetails.style.display = 'block';
+            
+            generatePaymentFields(method);
+        }
+
+        function generatePaymentFields(method) {
+            const fieldsContainer = document.getElementById('dynamicPaymentFields');
+            let html = '';
+            
+            switch(method) {
+                case 'stripe':
+                    html = `
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="4242 4242 4242 4242" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Holder Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'paypal':
+                    html = `
+                        <div class="form-group">
+                            <label>PayPal Email</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <p style="color: rgba(255,255,255,0.8); text-align: center;">You will be redirected to PayPal</p>
+                    `;
+                    break;
+                    
+                case 'flutterwave':
+                case 'paystack':
+                    html = `
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+256XXXXXXXXX" required>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'mtn':
+                case 'airtel':
+                case 'm-pesa':
+                    html = `
+                        <div class="form-group">
+                            <label>Mobile Money Number</label>
+                            <input type="tel" placeholder="+256XXXXXXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Account Name</label>
+                            <input type="text" placeholder="Full name on account" required>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            fieldsContainer.innerHTML = html;
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            
+            const payButton = document.getElementById('payButton');
+            payButton.disabled = true;
+            payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            setTimeout(() => {
+                const transaction = {
+                    id: 'TXN_' + Date.now(),
+                    user: currentUser.email,
+                    amount: currentAmount,
+                    plan: currentPlan,
+                    course: currentCourse,
+                    method: currentPaymentMethod,
+                    status: 'completed',
+                    date: new Date().toISOString()
+                };
+                
+                const transactions = JSON.parse(localStorage.getItem('bigai_transactions')) || [];
+                transactions.push(transaction);
+                localStorage.setItem('bigai_transactions', JSON.stringify(transactions));
+                
+                showNotification('Payment successful! Thank you for your purchase.', 'success');
+                closePaymentModal();
+                
+                payButton.disabled = false;
+                payButton.innerHTML = 'Complete Payment';
+                
+                currentPaymentMethod = null;
+                currentPlan = null;
+                currentCourse = null;
+            }, 2000);
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.getElementById('paymentDetails').style.display = 'none';
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        }
+
+        // ==================== COURSE ENROLLMENT ====================
+        function enrollCourse(courseId, price) {
+            if (!currentUser) {
+                showNotification('Please login to enroll', 'warning');
+                openModal('login');
+                return;
+            }
+            
+            initiateCoursePayment(courseId, price);
+        }
+
+        // ==================== NEWS ====================
+        function publishNews() {
+            if (!currentUser) {
+                showNotification('Please login to publish news', 'warning');
+                openModal('login');
+                return;
+            }
+            
+            const title = document.getElementById('newsTitle').value;
+            const content = document.getElementById('newsContent').value;
+            const imageFile = document.getElementById('newsImage').files[0];
+            
+            if (!title || !content) {
+                showNotification('Please fill in all fields', 'warning');
+                return;
+            }
+            
+            const newsItem = {
+                id: Date.now(),
+                title,
+                content,
+                author: currentUser.name,
+                authorEmail: currentUser.email,
+                date: new Date().toISOString(),
+                likes: 0
+            };
+            
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    newsItem.image = e.target.result;
+                    saveAndDisplayNews(newsItem);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                saveAndDisplayNews(newsItem);
+            }
+        }
+
+        function saveAndDisplayNews(newsItem) {
+            newsItems.unshift(newsItem);
+            localStorage.setItem('bigai_news', JSON.stringify(newsItems));
+            
+            displayNewsItem(newsItem);
+            
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsContent').value = '';
+            document.getElementById('newsImage').value = '';
+            
+            showNotification('News published successfully!', 'success');
+        }
+
+        function displayNewsItem(item) {
+            const newsFeed = document.getElementById('newsFeed');
+            
+            const newsDiv = document.createElement('div');
+            newsDiv.className = 'news-item';
+            newsDiv.dataset.id = item.id;
+            
+            let imageHtml = '';
+            if (item.image) {
+                imageHtml = `<img src="${item.image}" alt="${item.title}">`;
+            }
+            
+            newsDiv.innerHTML = `
+                <h4>${item.title}</h4>
+                <p>${item.content}</p>
+                ${imageHtml}
+                <div class="news-meta">
+                    <span><i class="fas fa-user"></i> ${item.author}</span>
+                    <span><i class="fas fa-calendar"></i> ${new Date(item.date).toLocaleDateString()}</span>
+                    <span><i class="fas fa-heart"></i> ${item.likes}</span>
+                </div>
+            `;
+            
+            if (newsFeed.children.length > 1) {
+                newsFeed.insertBefore(newsDiv, newsFeed.children[1]);
+            } else {
+                newsFeed.appendChild(newsDiv);
+            }
+        }
+
+        // ==================== LOAD SAVED DATA ====================
+        function loadSavedData() {
+            const savedMedia = localStorage.getItem('bigai_media');
+            if (savedMedia) {
+                mediaItems = JSON.parse(savedMedia);
+                mediaItems.forEach(item => addMediaPreview(item));
+            }
+            
+            const savedNews = localStorage.getItem('bigai_news');
+            if (savedNews) {
+                newsItems = JSON.parse(savedNews);
+                newsItems.forEach(item => displayNewsItem(item));
+            }
+        }
+
+        // ==================== NOTIFICATION SYSTEM ====================
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // ==================== EXPOSE FUNCTIONS TO GLOBAL SCOPE ====================
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.switchTab = switchTab;
+        window.handleLogin = handleLogin;
+        window.handleSignup = handleSignup;
+        window.logout = logout;
+        window.handlePhotoUpload = handlePhotoUpload;
+        window.handleVideoUpload = handleVideoUpload;
+        window.deleteMedia = deleteMedia;
+        window.shareMedia = shareMedia;
+        window.openBooking = openBooking;
+        window.initiatePayment = initiatePayment;
+        window.initiateCoursePayment = initiateCoursePayment;
+        window.selectPaymentMethod = selectPaymentMethod;
+        window.processPayment = processPayment;
+        window.closePaymentModal = closePaymentModal;
+        window.enrollCourse = enrollCourse;
+        window.publishNews = publishNews;
+        window.toggleChatbot = toggleChatbot;
+        window.handleChatbotKeyPress = handleChatbotKeyPress;
+        window.sendChatbotMessage = sendChatbotMessage;
+        window.changeLanguage = changeLanguage;
+        window.switchLearningTab = switchLearningTab;
+        window.handleCommunityVideoUpload = handleCommunityVideoUpload;
+        window.handleCommunityVideoUrl = handleCommunityVideoUrl;
+        window.deleteUserVideo = deleteUserVideo;
+    </script>
+</body>
+</html>
